@@ -1,0 +1,10 @@
+import {readFile} from 'node:fs/promises';
+const url=process.env.QUIZ_URL;
+if(!url || !url.startsWith('https://') || new URL(url).origin!==url)throw Error('Set QUIZ_URL to your HTTPS Worker origin without a trailing slash.');
+const token=process.env.QUIZ_ADMIN_TOKEN??JSON.parse(await readFile(new URL('../.secrets/worker-secrets.json',import.meta.url),'utf8')).ADMIN_TOKEN;
+const [action,...args]=process.argv.slice(2);
+const routes={sync:['/sync','POST'],questions:['/questions-sync','POST'],reviews:['/reviews-sync','POST'],backfill:['/metadata-backfill','POST'],knowledge:['/knowledge-sync','POST'],status:['/sync-status','GET'],schema:['/schema','GET'],bootstrap:['/bootstrap','POST'],token:['/bootstrap','GET'],close:['/bootstrap/close','POST'],scope:['/webhook-scope','POST'],retry:['/retry','POST']};
+if(!routes[action])throw Error('Usage: node scripts/admin.mjs sync|questions|reviews|backfill|knowledge|status|schema|bootstrap|token|close|scope <workspace_id> <subscription_id>|retry <task_id> [confirm-absent]');
+const [path,method]=routes[action];const body=action==='scope'?{workspace_id:args[0],subscription_id:args[1]}:action==='retry'?{id:args[0],confirm_absent:args[1]==='confirm-absent'}:undefined;
+const r=await fetch(url+'/api/admin'+path,{method,redirect:'error',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:method==='POST'?JSON.stringify(body??{}):undefined});
+console.log(JSON.stringify(await r.json(),null,2));if(!r.ok)process.exitCode=1;

@@ -1,0 +1,50 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "notion-quiz-web",
+  "main": "worker/entrypoint.ts",
+  "compatibility_date": "2026-10-28",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "notion-quiz-web",
+      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "COORDINATOR",
+        "class_name": "SyncCoordinator"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "SyncCoordinator"
+      ]
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true
+  },
+  "vars": {
+    "TEST_EXAM_ID": "",
+    "NOTION_VERSION": "2026-03-11",
+    "NOTION_UPLOAD_PAGE_ID": "",
+    "LEARNING_TIME_ZONE": "Asia/Shanghai",
+    "LEARNING_DAY_START_HOUR": "5"
+  }
+}

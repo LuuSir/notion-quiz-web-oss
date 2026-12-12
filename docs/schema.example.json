@@ -1,0 +1,718 @@
+{
+  "10000000-0000-4000-8000-000000000010": {
+    "name": "知识节点",
+    "schema": {
+      "先修知识": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000010"
+      },
+      "先修说明": {
+        "type": "text"
+      },
+      "关联题目": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000011"
+      },
+      "关键公式": {
+        "type": "text"
+      },
+      "掌握记录": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000014"
+      },
+      "来源位置": {
+        "type": "text"
+      },
+      "来源讲义": {
+        "type": "url"
+      },
+      "核心概念": {
+        "type": "text"
+      },
+      "相关个人笔记": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000015"
+      },
+      "知识点": {
+        "type": "title"
+      },
+      "知识编号": {
+        "type": "text"
+      },
+      "章节": {
+        "type": "text"
+      },
+      "节点审核": {
+        "type": "select",
+        "options": [
+          {
+            "name": "待整理"
+          },
+          {
+            "name": "待校对"
+          },
+          {
+            "name": "已核对"
+          }
+        ]
+      },
+      "节点类型": {
+        "type": "select",
+        "options": [
+          {
+            "name": "定义"
+          },
+          {
+            "name": "准则"
+          },
+          {
+            "name": "公式"
+          },
+          {
+            "name": "方法"
+          },
+          {
+            "name": "应用"
+          },
+          {
+            "name": "易错辨析"
+          }
+        ]
+      },
+      "课程": {
+        "type": "select",
+        "options": [
+          {
+            "name": "初等数学"
+          },
+          {
+            "name": "基础科学"
+          },
+          {
+            "name": "几何基础"
+          },
+          {
+            "name": "自然科学"
+          }
+        ]
+      },
+      "课程顺序": {
+        "type": "number"
+      }
+    }
+  },
+  "10000000-0000-4000-8000-000000000011": {
+    "name": "题库",
+    "schema": {
+      "Worker同步": {
+        "type": "select",
+        "options": [
+          {
+            "name": "未同步"
+          },
+          {
+            "name": "已同步"
+          },
+          {
+            "name": "同步失败"
+          }
+        ]
+      },
+      "关联知识点": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000010"
+      },
+      "内容哈希": {
+        "type": "text"
+      },
+      "出题状态": {
+        "type": "select",
+        "options": [
+          {
+            "name": "制作题目中"
+          },
+          {
+            "name": "题目已出好"
+          },
+          {
+            "name": "已发布"
+          },
+          {
+            "name": "需修订"
+          }
+        ]
+      },
+      "分值": {
+        "type": "number"
+      },
+      "判分方式": {
+        "type": "select",
+        "options": [
+          {
+            "name": "选项精确比较"
+          },
+          {
+            "name": "文字精确匹配"
+          },
+          {
+            "name": "数值容差"
+          },
+          {
+            "name": "人工复核"
+          }
+        ]
+      },
+      "历史作答": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000013"
+      },
+      "参考解析": {
+        "type": "text"
+      },
+      "发布版本": {
+        "type": "number"
+      },
+      "所属试卷": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000012"
+      },
+      "最近同步": {
+        "type": "date"
+      },
+      "来源定位": {
+        "type": "text"
+      },
+      "标准答案": {
+        "type": "text"
+      },
+      "相关笔记": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000015"
+      },
+      "章节": {
+        "type": "text"
+      },
+      "评分标准": {
+        "type": "text"
+      },
+      "课程": {
+        "type": "select",
+        "options": [
+          {
+            "name": "初等数学"
+          },
+          {
+            "name": "基础科学"
+          },
+          {
+            "name": "几何基础"
+          },
+          {
+            "name": "自然科学"
+          }
+        ]
+      },
+      "选项 A": {
+        "type": "text"
+      },
+      "选项 B": {
+        "type": "text"
+      },
+      "选项 C": {
+        "type": "text"
+      },
+      "选项 D": {
+        "type": "text"
+      },
+      "难度": {
+        "type": "select",
+        "options": [
+          {
+            "name": "基础理解"
+          },
+          {
+            "name": "直接应用"
+          },
+          {
+            "name": "综合迁移"
+          }
+        ]
+      },
+      "题型": {
+        "type": "select",
+        "options": [
+          {
+            "name": "单选题"
+          },
+          {
+            "name": "多选题"
+          },
+          {
+            "name": "填空题"
+          },
+          {
+            "name": "简答题"
+          }
+        ]
+      },
+      "题干": {
+        "type": "text"
+      },
+      "题目": {
+        "type": "title"
+      }
+    }
+  },
+  "10000000-0000-4000-8000-000000000012": {
+    "name": "每日试卷",
+    "schema": {
+      "Worker同步": {
+        "type": "select",
+        "options": [
+          {
+            "name": "未同步"
+          },
+          {
+            "name": "已同步"
+          },
+          {
+            "name": "同步失败"
+          }
+        ]
+      },
+      "专题": {
+        "type": "text"
+      },
+      "作答记录": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000013"
+      },
+      "出卷方式": {
+        "type": "select",
+        "options": [
+          {
+            "name": "Codex计划"
+          },
+          {
+            "name": "手动"
+          },
+          {
+            "name": "定时生成"
+          }
+        ]
+      },
+      "学习目标": {
+        "type": "text"
+      },
+      "完成备注": {
+        "type": "text"
+      },
+      "完成来源": {
+        "type": "select",
+        "options": [
+          {
+            "name": "网页提交"
+          },
+          {
+            "name": "对话确认"
+          },
+          {
+            "name": "线下作业"
+          }
+        ]
+      },
+      "实得分": {
+        "type": "number"
+      },
+      "日期": {
+        "type": "date"
+      },
+      "满分": {
+        "type": "number"
+      },
+      "章节": {
+        "type": "text"
+      },
+      "综合难度": {
+        "type": "select",
+        "options": [
+          {
+            "name": "基础"
+          },
+          {
+            "name": "应用"
+          },
+          {
+            "name": "综合"
+          },
+          {
+            "name": "混合"
+          }
+        ]
+      },
+      "覆盖知识点": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000010"
+      },
+      "计划截止": {
+        "type": "date"
+      },
+      "访问标识": {
+        "type": "text"
+      },
+      "试卷名称": {
+        "type": "title"
+      },
+      "试卷版本": {
+        "type": "number"
+      },
+      "试卷状态": {
+        "type": "select",
+        "options": [
+          {
+            "name": "准备中"
+          },
+          {
+            "name": "可作答"
+          },
+          {
+            "name": "已完成"
+          },
+          {
+            "name": "已归档"
+          }
+        ]
+      },
+      "试卷类型": {
+        "type": "select",
+        "options": [
+          {
+            "name": "每日练习"
+          },
+          {
+            "name": "专项复习"
+          },
+          {
+            "name": "错题重练"
+          },
+          {
+            "name": "模拟测试"
+          },
+          {
+            "name": "联调测试"
+          }
+        ]
+      },
+      "试题列表": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000011"
+      },
+      "课程": {
+        "type": "select",
+        "options": [
+          {
+            "name": "初等数学"
+          },
+          {
+            "name": "基础科学"
+          },
+          {
+            "name": "几何基础"
+          },
+          {
+            "name": "自然科学"
+          }
+        ]
+      },
+      "题量目标": {
+        "type": "number"
+      }
+    }
+  },
+  "10000000-0000-4000-8000-000000000013": {
+    "name": "作答记录",
+    "schema": {
+      "作答状态": {
+        "type": "select",
+        "options": [
+          {
+            "name": "作答中"
+          },
+          {
+            "name": "已提交"
+          },
+          {
+            "name": "已评分"
+          },
+          {
+            "name": "待复核"
+          }
+        ]
+      },
+      "判定": {
+        "type": "select",
+        "options": [
+          {
+            "name": "正确"
+          },
+          {
+            "name": "部分正确"
+          },
+          {
+            "name": "错误"
+          },
+          {
+            "name": "待复核"
+          }
+        ]
+      },
+      "客户端提交ID": {
+        "type": "text"
+      },
+      "对应题目": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000011"
+      },
+      "得分": {
+        "type": "number"
+      },
+      "我的思路": {
+        "type": "text"
+      },
+      "我的选项": {
+        "type": "select",
+        "options": [
+          {
+            "name": "A"
+          },
+          {
+            "name": "B"
+          },
+          {
+            "name": "C"
+          },
+          {
+            "name": "D"
+          }
+        ]
+      },
+      "所属试卷": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000012"
+      },
+      "提交时间": {
+        "type": "date"
+      },
+      "文字答案": {
+        "type": "text"
+      },
+      "来源": {
+        "type": "select",
+        "options": [
+          {
+            "name": "手机网页"
+          },
+          {
+            "name": "Notion手填"
+          },
+          {
+            "name": "对话确认"
+          }
+        ]
+      },
+      "满分": {
+        "type": "number"
+      },
+      "自评把握": {
+        "type": "select",
+        "options": [
+          {
+            "name": "确定"
+          },
+          {
+            "name": "不确定"
+          },
+          {
+            "name": "猜测"
+          }
+        ]
+      },
+      "记录名": {
+        "type": "title"
+      },
+      "评分说明": {
+        "type": "text"
+      },
+      "评论ID": {
+        "type": "text"
+      },
+      "评论同步": {
+        "type": "select",
+        "options": [
+          {
+            "name": "待同步"
+          },
+          {
+            "name": "已同步"
+          },
+          {
+            "name": "同步失败"
+          }
+        ]
+      },
+      "错因分析": {
+        "type": "text"
+      },
+      "题目快照哈希": {
+        "type": "text"
+      },
+      "题目版本": {
+        "type": "number"
+      }
+    }
+  },
+  "10000000-0000-4000-8000-000000000014": {
+    "name": "掌握进度",
+    "schema": {
+      "上次复习": {
+        "type": "date"
+      },
+      "下次复习": {
+        "type": "date"
+      },
+      "下轮练习建议": {
+        "type": "text"
+      },
+      "复习优先级": {
+        "type": "select",
+        "options": [
+          {
+            "name": "高"
+          },
+          {
+            "name": "中"
+          },
+          {
+            "name": "低"
+          }
+        ]
+      },
+      "复习间隔天": {
+        "type": "number"
+      },
+      "对应知识点": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000010"
+      },
+      "尚存疑问": {
+        "type": "text"
+      },
+      "掌握分数": {
+        "type": "number"
+      },
+      "掌握等级": {
+        "type": "select",
+        "options": [
+          {
+            "name": "未学"
+          },
+          {
+            "name": "初步理解"
+          },
+          {
+            "name": "练习中"
+          },
+          {
+            "name": "较熟练"
+          },
+          {
+            "name": "已掌握"
+          }
+        ]
+      },
+      "近期正确率": {
+        "type": "number"
+      },
+      "进度记录": {
+        "type": "title"
+      },
+      "错误次数": {
+        "type": "number"
+      }
+    }
+  },
+  "10000000-0000-4000-8000-000000000015": {
+    "name": "个人笔记",
+    "schema": {
+      "关联作答": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000013"
+      },
+      "关联知识点": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000010"
+      },
+      "关联题目": {
+        "type": "relation",
+        "dataSourceUrl": "collection://10000000-0000-4000-8000-000000000011"
+      },
+      "审核状态": {
+        "type": "select",
+        "options": [
+          {
+            "name": "待确认"
+          },
+          {
+            "name": "已确认"
+          },
+          {
+            "name": "需修订"
+          }
+        ]
+      },
+      "更新日期": {
+        "type": "date"
+      },
+      "未解决疑问": {
+        "type": "text"
+      },
+      "来源性质": {
+        "type": "select",
+        "options": [
+          {
+            "name": "个人原文"
+          },
+          {
+            "name": "Codex建议"
+          },
+          {
+            "name": "讲义引文"
+          }
+        ]
+      },
+      "笔记摘要": {
+        "type": "text"
+      },
+      "笔记标题": {
+        "type": "title"
+      },
+      "笔记类型": {
+        "type": "select",
+        "options": [
+          {
+            "name": "我的理解"
+          },
+          {
+            "name": "易错点"
+          },
+          {
+            "name": "推导补充"
+          },
+          {
+            "name": "复习总结"
+          }
+        ]
+      }
+    }
+  }
+}

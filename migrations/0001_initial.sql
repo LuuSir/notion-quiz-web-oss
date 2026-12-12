@@ -1,0 +1,11 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE question_versions(id TEXT NOT NULL,version INTEGER NOT NULL,hash TEXT NOT NULL,data TEXT NOT NULL,created_at INTEGER NOT NULL,PRIMARY KEY(id,version),UNIQUE(id,hash));
+CREATE TABLE exam_versions(id TEXT NOT NULL,version INTEGER NOT NULL,hash TEXT NOT NULL,title TEXT NOT NULL,data TEXT NOT NULL,active INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL,PRIMARY KEY(id,version));
+CREATE UNIQUE INDEX one_active_exam ON exam_versions(id) WHERE active=1;
+CREATE TABLE submissions(id TEXT PRIMARY KEY,owner TEXT NOT NULL,client_id TEXT NOT NULL,exam_id TEXT NOT NULL,exam_version INTEGER NOT NULL,request_hash TEXT NOT NULL,answers TEXT NOT NULL,result TEXT NOT NULL,created_at INTEGER NOT NULL,UNIQUE(owner,client_id));
+CREATE TABLE tasks(id TEXT PRIMARY KEY,kind TEXT NOT NULL,payload TEXT NOT NULL,state TEXT NOT NULL DEFAULT 'queued',phase TEXT NOT NULL DEFAULT 'start',record_id TEXT,comment_id TEXT,attempts INTEGER NOT NULL DEFAULT 0,available_at INTEGER NOT NULL DEFAULT 0,error TEXT,updated_at INTEGER NOT NULL);
+CREATE INDEX tasks_ready ON tasks(state,available_at);
+CREATE TABLE events(id TEXT PRIMARY KEY,type TEXT NOT NULL,entity_id TEXT NOT NULL,timestamp TEXT NOT NULL,received_at INTEGER NOT NULL,status TEXT NOT NULL,error TEXT);
+CREATE TABLE sessions(id TEXT PRIMARY KEY,expires INTEGER NOT NULL);
+CREATE TABLE limits(bucket TEXT PRIMARY KEY,n INTEGER NOT NULL);
+CREATE TABLE settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);

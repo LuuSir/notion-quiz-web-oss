@@ -1,0 +1,4 @@
+// The write bridge deliberately exposes no admin, quiz, upload, or generic
+// Notion proxy routes. Backend session + Origin verification still apply.
+export function commentApiPath(path:string){if(!path.startsWith('/_knowledge/api/'))return null;const suffix=path.slice('/_knowledge/api'.length);if(/^\/(me|login|logout)$/.test(suffix)||/^\/knowledge\/[a-f0-9-]{36}(?:\/comments(?:\/[a-f0-9-]{36})?)?$/.test(suffix))return '/api'+suffix;return null;}
+export function knowledgeIdFromUrl(url:URL){const peeks=url.searchParams.getAll('p');if(peeks.length>1)return null;const raw=peeks[0]??url.pathname.split('/').pop()??'',match=raw.match(/(?:^|-)([a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/i);if(!match)return null;return match[1].replaceAll('-','').toLowerCase().replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/,'$1-$2-$3-$4-$5');}
